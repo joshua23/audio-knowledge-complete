@@ -1,0 +1,356 @@
+import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Sequence } from 'remotion';
+import { colors, typography, spacing } from '../design/theme';
+import { BackgroundParticles } from '../components/BackgroundParticles';
+import { Subtitle } from '../components/Subtitle';
+import { Narration } from '../components/Narration';
+import { springConfig } from '../utils/animations';
+import { BarChart3, Activity, TrendingUp, Sparkles, Clock } from 'lucide-react';
+
+export const Chapter2Pyramid: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  const levels = [
+    {
+      number: 4,
+      title: '规范性可视化',
+      subtitle: 'Prescriptive',
+      description: '直接建议"你应该做什么"',
+      example: '优化结果展示、推荐系统、自动化决策仪表盘',
+      color: colors.accent.red,
+      icon: Sparkles,
+      efficiency: '最高效能',
+      delay: 1,
+      height: 180,
+      width: 400,
+    },
+    {
+      number: 3,
+      title: '预测性可视化',
+      subtitle: 'Predictive',
+      description: '展现"如果-那么"关系',
+      example: '情景模拟、敏感性分析、决策树可视化',
+      color: colors.accent.orange,
+      icon: TrendingUp,
+      efficiency: '高效能',
+      delay: 2.5,
+      height: 200,
+      width: 600,
+    },
+    {
+      number: 2,
+      title: '诊断性可视化',
+      subtitle: 'Diagnostic',
+      description: '告诉你"问题在哪"',
+      example: '热力图、异常检测高亮、对比分析',
+      color: colors.secondary.green,
+      icon: Activity,
+      efficiency: '中等效能',
+      delay: 4,
+      height: 220,
+      width: 800,
+    },
+    {
+      number: 1,
+      title: '描述性可视化',
+      subtitle: 'Descriptive',
+      description: '仅展示数据本身',
+      example: '柱状图、饼图、折线图',
+      color: colors.primary.blue,
+      icon: BarChart3,
+      efficiency: '最低效能',
+      delay: 5.5,
+      height: 240,
+      width: 1000,
+    },
+  ];
+
+  const chapterTitleProgress = spring({
+    frame,
+    fps,
+    config: springConfig,
+  });
+
+  const decisionTimeProgress = spring({
+    frame: frame - fps * 7,
+    fps,
+    config: springConfig,
+  });
+
+  return (
+    <AbsoluteFill style={{ background: colors.gradient.darkBlue }}>
+      <Sequence from={0} durationInFrames={fps * 2}><Narration audioFile="audio/narration/ch2-1.mp3" startFrom={0} volume={0.8} /></Sequence>
+      <Sequence from={fps * 2} durationInFrames={fps * 2}><Narration audioFile="audio/narration/ch2-2.mp3" startFrom={0} volume={0.8} /></Sequence>
+      <Sequence from={fps * 4} durationInFrames={fps * 2}><Narration audioFile="audio/narration/ch2-3.mp3" startFrom={0} volume={0.8} /></Sequence>
+      <Sequence from={fps * 6} durationInFrames={fps * 2}><Narration audioFile="audio/narration/ch2-4.mp3" startFrom={0} volume={0.8} /></Sequence>
+      <Sequence from={fps * 8} durationInFrames={fps * 2}><Narration audioFile="audio/narration/ch2-5.mp3" startFrom={0} volume={0.8} /></Sequence>
+      <Sequence from={fps * 10} durationInFrames={fps * 2}><Narration audioFile="audio/narration/ch2-6.mp3" startFrom={0} volume={0.8} /></Sequence>
+      <Sequence from={fps * 12} durationInFrames={fps * 2}><Narration audioFile="audio/narration/ch2-7.mp3" startFrom={0} volume={0.8} /></Sequence>
+      <Sequence from={fps * 14} durationInFrames={fps * 2}><Narration audioFile="audio/narration/ch2-8.mp3" startFrom={0} volume={0.8} /></Sequence>
+      <Sequence from={fps * 16} durationInFrames={fps * 2}><Narration audioFile="audio/narration/ch2-9.mp3" startFrom={0} volume={0.8} /></Sequence>
+      <Sequence from={fps * 18} durationInFrames={fps * 3}><Narration audioFile="audio/narration/ch2-10.mp3" startFrom={0} volume={0.8} /></Sequence>
+      <BackgroundParticles count={60} />
+
+      <div
+        style={{
+          position: 'absolute',
+          top: spacing.xl,
+          left: spacing.xl,
+          opacity: chapterTitleProgress,
+        }}
+      >
+        <h2
+          style={{
+            ...typography.heading1,
+            color: colors.neutral.white,
+            margin: 0,
+          }}
+        >
+          可视化决策效能金字塔
+        </h2>
+        <p
+          style={{
+            ...typography.body,
+            color: colors.neutral.gray300,
+            margin: '16px 0 0 0',
+          }}
+        >
+          从描述到规范：认知负荷递减，决策效率递增
+        </p>
+      </div>
+
+      <div
+        style={{
+          position: 'absolute',
+          top: '22%',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+        }}
+      >
+        {levels.map((level, index) => {
+          const levelProgress = spring({
+            frame: frame - fps * level.delay,
+            fps,
+            config: springConfig,
+          });
+
+          const Icon = level.icon;
+          const yOffset = index * 160;
+
+          return (
+            <div
+              key={index}
+              style={{
+                opacity: levelProgress,
+                transform: `translateY(${(1 - levelProgress) * 50}px) scale(${levelProgress})`,
+                marginBottom: spacing.sm,
+              }}
+            >
+              <div
+                style={{
+                  width: level.width,
+                  height: level.height,
+                  background: `linear-gradient(135deg, ${level.color}30, ${level.color}50)`,
+                  border: `4px solid ${level.color}`,
+                  borderRadius: 20,
+                  padding: `${spacing.md}px ${spacing.lg}px`,
+                  backdropFilter: 'blur(10px)',
+                  boxShadow: `0 8px 32px ${level.color}60`,
+                  display: 'flex',
+                  alignItems: 'center',
+                  position: 'relative',
+                  overflow: 'hidden',
+                }}
+              >
+                <div
+                  style={{
+                    position: 'absolute',
+                    top: spacing.sm,
+                    right: spacing.sm,
+                    backgroundColor: level.color,
+                    borderRadius: 12,
+                    padding: '8px 16px',
+                    fontSize: 24,
+                    fontWeight: 700,
+                    color: colors.neutral.white,
+                  }}
+                >
+                  Level {level.number}
+                </div>
+
+                <div
+                  style={{
+                    width: 100,
+                    height: 100,
+                    borderRadius: '50%',
+                    background: level.color,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    marginRight: spacing.lg,
+                    boxShadow: `0 0 30px ${level.color}`,
+                    flexShrink: 0,
+                  }}
+                >
+                  <Icon size={56} color={colors.neutral.white} strokeWidth={2.5} />
+                </div>
+
+                <div style={{ flex: 1 }}>
+                  <h3
+                    style={{
+                      ...typography.heading3,
+                      fontSize: 44,
+                      color: colors.neutral.white,
+                      margin: 0,
+                    }}
+                  >
+                    {level.title}
+                  </h3>
+                  <p
+                    style={{
+                      ...typography.caption,
+                      color: colors.neutral.gray300,
+                      margin: '4px 0 8px 0',
+                    }}
+                  >
+                    {level.subtitle} · {level.efficiency}
+                  </p>
+                  <p
+                    style={{
+                      ...typography.body,
+                      fontSize: 28,
+                      color: colors.neutral.gray200,
+                      margin: '0 0 8px 0',
+                    }}
+                  >
+                    {level.description}
+                  </p>
+                  <p
+                    style={{
+                      fontSize: 24,
+                      color: colors.neutral.gray400,
+                      margin: 0,
+                      fontStyle: 'italic',
+                    }}
+                  >
+                    {level.example}
+                  </p>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div
+        style={{
+          position: 'absolute',
+          bottom: spacing.xl,
+          right: spacing.xl,
+          opacity: decisionTimeProgress,
+          display: 'flex',
+          alignItems: 'center',
+          background: 'rgba(0, 0, 0, 0.6)',
+          borderRadius: 16,
+          padding: spacing.md,
+          backdropFilter: 'blur(10px)',
+        }}
+      >
+        <Clock size={48} color={colors.accent.orange} />
+        <div style={{ marginLeft: spacing.md }}>
+          <p
+            style={{
+              ...typography.body,
+              color: colors.neutral.gray300,
+              margin: 0,
+            }}
+          >
+            决策时间对比
+          </p>
+          <p
+            style={{
+              ...typography.heading3,
+              color: colors.neutral.white,
+              margin: '8px 0 0 0',
+            }}
+          >
+            Level 1: 30-60分钟 → Level 4: 2-5分钟
+          </p>
+        </div>
+      </div>
+
+      <Subtitle
+        text="可视化的决策效能金字塔：从低效到高效的四个层级"
+        startFrame={0}
+        endFrame={fps * 2}
+        highlight={['效能金字塔', '四个层级']}
+      />
+
+      <Subtitle
+        text="Level 1 描述性：用户需要自己完成全部认知链条"
+        startFrame={fps * 2}
+        endFrame={fps * 4}
+        highlight={['描述性', '全部认知链条']}
+      />
+
+      <Subtitle
+        text="柱状图和饼图只展示数据，决策者需要自己分析原因"
+        startFrame={fps * 4}
+        endFrame={fps * 6}
+        highlight={['只展示数据', '自己分析']}
+      />
+
+      <Subtitle
+        text="Level 2 诊断性：自动标注需要注意的地方"
+        startFrame={fps * 6}
+        endFrame={fps * 8}
+        highlight={['诊断性', '自动标注']}
+      />
+
+      <Subtitle
+        text="热力图高亮问题区域，但仍需用户设计解决方案"
+        startFrame={fps * 8}
+        endFrame={fps * 10}
+        highlight={['高亮问题', '用户设计']}
+      />
+
+      <Subtitle
+        text="Level 3 预测性：展现不同行动的后果"
+        startFrame={fps * 10}
+        endFrame={fps * 12}
+        highlight={['预测性', '行动后果']}
+      />
+
+      <Subtitle
+        text="交互式模拟让用户探索'如果-那么'的关系"
+        startFrame={fps * 12}
+        endFrame={fps * 14}
+        highlight={['交互式模拟', '如果-那么']}
+      />
+
+      <Subtitle
+        text="Level 4 规范性：直接推荐最优行动方案"
+        startFrame={fps * 14}
+        endFrame={fps * 16}
+        highlight={['规范性', '最优行动']}
+      />
+
+      <Subtitle
+        text="AI驱动的推荐系统，决策者只需确认或微调"
+        startFrame={fps * 16}
+        endFrame={fps * 18}
+        highlight={['AI驱动', '确认或微调']}
+      />
+
+      <Subtitle
+        text="层级越高，认知负荷越低，决策速度越快"
+        startFrame={fps * 18}
+        endFrame={fps * 21}
+        highlight={['认知负荷越低', '决策速度越快']}
+      />
+    </AbsoluteFill>
+  );
+};
