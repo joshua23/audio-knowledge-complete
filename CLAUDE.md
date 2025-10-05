@@ -136,4 +136,4 @@ Animations use Remotion's `spring()` and `interpolate()` utilities from `src/rem
 - **Build**: Vite
 - **Styling**: Tailwind CSS (via PostCSS)
 - **Icons**: Lucide React
-- **Audio**: Azure Text-to-Speech (for generation)
+- **Audio**: Azure Text-to-Speech (for generation)    

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>帮助中心 - VideoGen AI</title>
+  <link rel="stylesheet" href="src/styles/globals.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      padding-top: 80px;
+    }
+    .help-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--spacing-xxl) var(--spacing-lg);
+    }
+    .help-header {
+      text-align: center;
+      margin-bottom: var(--spacing-xxl);
+    }
+    .help-title {
+      font-size: var(--font-size-h1);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--spacing-md);
+    }
+    .help-subtitle {
+      font-size: var(--font-size-body-large);
+      color: var(--color-text-secondary);
+    }
+    .faq-section {
+      margin-bottom: var(--spacing-xxl);
+    }
+    .faq-item {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-xl);
+      margin-bottom: var(--spacing-lg);
+    }
+    .faq-question {
+      font-size: var(--font-size-h4);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-accent-primary);
+      margin-bottom: var(--spacing-md);
+    }
+    .faq-answer {
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+    }
+    .back-button {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      color: var(--color-text-secondary);
+      text-decoration: none;
+      margin-bottom: var(--spacing-xl);
+      transition: color var(--transition-fast);
+    }
+    .back-button:hover {
+      color: var(--color-accent-primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="help-container">
+    <a href="index.html" class="back-button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <path d="M19 12H5M12 19L5 12L12 5" stroke="currentColor" stroke-width="2"/>
+      </svg>
+      返回首页
+    </a>
+
+    <div class="help-header">
+      <h1 class="help-title">帮助中心</h1>
+      <p class="help-subtitle">常见问题解答和使用指南</p>
+    </div>
+
+    <div class="faq-section">
+      <h2 style="font-size: var(--font-size-h2); margin-bottom: var(--spacing-xl);">常见问题</h2>
+
+      <div class="faq-item">
+        <h3 class="faq-question">1. 如何开始创建视频？</h3>
+        <p class="faq-answer">
+          点击首页的"开始创作"按钮进入编辑器，在文本框中输入或粘贴您的内容，然后点击"AI解析"按钮。系统会自动识别章节结构并生成视频脚本。
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3 class="faq-question">2. 支持哪些文本格式？</h3>
+        <p class="faq-answer">
+          支持纯文本和Markdown格式。您可以使用标题标记（#）来定义章节，系统会自动识别文本结构。
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3 class="faq-question">3. AI解析需要多长时间？</h3>
+        <p class="faq-answer">
+          通常在5-15秒内完成。解析时间取决于文本长度和复杂度。如果API不可用，系统会自动使用离线解析模式。
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3 class="faq-question">4. 如何配置API密钥？</h3>
+        <p class="faq-answer">
+          在项目根目录创建.env文件，添加以下配置：<br>
+          VITE_AZURE_SPEECH_KEY=your_azure_key<br>
+          VITE_CLAUDE_API_KEY=your_claude_key<br>
+          重启开发服务器后生效。
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3 class="faq-question">5. 视频导出支持哪些格式？</h3>
+        <p class="faq-answer">
+          支持MP4和WebM格式，分辨率可选择720p、1080p或4K，帧率支持30fps和60fps。
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3 class="faq-question">6. 我的数据会被保存吗？</h3>
+        <p class="faq-answer">
+          所有数据仅保存在您的浏览器本地（LocalStorage），不会上传到服务器。清除浏览器数据会删除草稿。
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3 class="faq-question">7. 为什么视频渲染很慢？</h3>
+        <p class="faq-answer">
+          视频在浏览器本地渲染，性能取决于您的电脑配置。建议使用Chrome浏览器并关闭其他占用资源的程序。
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3 class="faq-question">8. 支持哪些浏览器？</h3>
+        <p class="faq-answer">
+          推荐使用最新版Chrome浏览器以获得最佳体验。也支持Safari、Firefox和Edge，但部分功能可能受限。
+        </p>
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-top: var(--spacing-xxl);">
+      <a href="editor.html" class="btn btn-primary btn-large">
+        开始创作视频
+      </a>
+    </div>
+  </div>
+</body>
+</html>
