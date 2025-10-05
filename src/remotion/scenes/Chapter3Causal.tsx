@@ -13,11 +13,11 @@ export const Chapter3Causal: React.FC = () => {
   const chapterTitleProgress = spring({ frame, fps, config: springConfig });
 
   const nodes = [
-    { id: 'weather', label: '天气', x: 300, y: 200, color: colors.primary.blue },
-    { id: 'clothing', label: '穿衣选择', x: 700, y: 200, color: colors.secondary.green },
-    { id: 'comfort', label: '体感舒适度', x: 1100, y: 200, color: colors.accent.orange },
-    { id: 'traffic', label: '交通状况', x: 500, y: 400, color: colors.primary.lightBlue },
-    { id: 'mood', label: '心情', x: 900, y: 400, color: colors.accent.lightOrange },
+    { id: 'weather', label: '天气', x: 300, y: 200, color: colors.primary.neonGreen },
+    { id: 'clothing', label: '穿衣选择', x: 700, y: 200, color: colors.accent.cyan },
+    { id: 'comfort', label: '体感舒适度', x: 1100, y: 200, color: colors.accent.yellow },
+    { id: 'traffic', label: '交通状况', x: 500, y: 400, color: colors.primary.electricGreen },
+    { id: 'mood', label: '心情', x: 900, y: 400, color: colors.accent.magenta },
   ];
 
   const edges = [
@@ -34,32 +34,31 @@ export const Chapter3Causal: React.FC = () => {
       title: '符合人类心智模型',
       description: '人类天生用因果关系理解世界',
       delay: 4,
-      color: colors.primary.blue,
+      color: colors.primary.neonGreen,
     },
     {
       icon: Zap,
       title: '支持反事实推理',
       description: '可以切断因果链，观察后果',
       delay: 4.5,
-      color: colors.secondary.green,
+      color: colors.accent.cyan,
     },
     {
       icon: GitBranch,
       title: '减少推理步骤',
       description: '从5步简化到2步，每步都可能出错',
       delay: 5,
-      color: colors.accent.orange,
+      color: colors.accent.yellow,
     },
   ];
 
   return (
-    <AbsoluteFill style={{ background: colors.gradient.darkBlue }}>
-      <Sequence from={0} durationInFrames={fps * 2}><Narration audioFile="audio/narration/ch3-1.mp3" startFrom={0} volume={0.8} /></Sequence>
-      <Sequence from={fps * 2} durationInFrames={fps * 2}><Narration audioFile="audio/narration/ch3-2.mp3" startFrom={0} volume={0.8} /></Sequence>
-      <Sequence from={fps * 4} durationInFrames={fps * 2}><Narration audioFile="audio/narration/ch3-3.mp3" startFrom={0} volume={0.8} /></Sequence>
-      <Sequence from={fps * 8} durationInFrames={fps * 2}><Narration audioFile="audio/narration/ch3-4.mp3" startFrom={0} volume={0.8} /></Sequence>
-      <Sequence from={fps * 10} durationInFrames={fps * 7}><Narration audioFile="audio/narration/ch3-5.mp3" startFrom={0} volume={0.8} /></Sequence>
-      <BackgroundParticles count={60} />
+    <AbsoluteFill style={{ background: colors.neutral.black }}>
+            <Sequence from={fps * 0} durationInFrames={fps * 6}><Narration audioFile="/audio/narration/ch3-1.mp3" startFrom={0} volume={0.8} /></Sequence>
+      <Sequence from={fps * 6} durationInFrames={fps * 10}><Narration audioFile="/audio/narration/ch3-2.mp3" startFrom={0} volume={0.8} /></Sequence>
+      <Sequence from={fps * 16} durationInFrames={fps * 6}><Narration audioFile="/audio/narration/ch3-3.mp3" startFrom={0} volume={0.8} /></Sequence>
+      <Sequence from={fps * 22} durationInFrames={fps * 6}><Narration audioFile="/audio/narration/ch3-4.mp3" startFrom={0} volume={0.8} /></Sequence>
+      <Sequence from={fps * 28} durationInFrames={fps * 20}><Narration audioFile="/audio/narration/ch3-5.mp3" startFrom={0} volume={0.8} /></Sequence><BackgroundParticles count={60} />
 
       <div
         style={{
@@ -72,7 +71,7 @@ export const Chapter3Causal: React.FC = () => {
         <h2 style={{ ...typography.heading1, color: colors.neutral.white, margin: 0 }}>
           因果关系图的优势
         </h2>
-        <p style={{ ...typography.body, color: colors.neutral.gray300, margin: '16px 0 0 0' }}>
+        <p style={{ ...typography.body, color: colors.secondary.lightGreen, margin: '16px 0 0 0' }}>
           最有效的可视化类型
         </p>
       </div>
@@ -80,7 +79,7 @@ export const Chapter3Causal: React.FC = () => {
       <div
         style={{
           position: 'absolute',
-          top: '25%',
+          top: '18%',
           left: '50%',
           transform: 'translateX(-50%)',
           width: 1400,
@@ -115,7 +114,7 @@ export const Chapter3Causal: React.FC = () => {
                   >
                     <polygon
                       points="0 0, 10 3, 0 6"
-                      fill={colors.neutral.gray400}
+                      fill={colors.secondary.lightGreen}
                       opacity={edgeProgress}
                     />
                   </marker>
@@ -125,7 +124,7 @@ export const Chapter3Causal: React.FC = () => {
                   y1={fromNode.y}
                   x2={toNode.x}
                   y2={toNode.y}
-                  stroke={colors.neutral.gray400}
+                  stroke={colors.secondary.lightGreen}
                   strokeWidth="4"
                   markerEnd={`url(#arrowhead-${index})`}
                   opacity={edgeProgress}
@@ -137,7 +136,7 @@ export const Chapter3Causal: React.FC = () => {
                   cx={fromNode.x + (toNode.x - fromNode.x) * edgeProgress}
                   cy={fromNode.y + (toNode.y - fromNode.y) * edgeProgress}
                   r="6"
-                  fill={colors.accent.orange}
+                  fill={colors.accent.yellow}
                   opacity={edgeProgress}
                 >
                   <animate
@@ -215,12 +214,11 @@ export const Chapter3Causal: React.FC = () => {
             >
               <div
                 style={{
-                  background: `linear-gradient(135deg, ${benefit.color}20, ${benefit.color}40)`,
-                  border: `3px solid ${benefit.color}`,
+                  background: colors.neutral.mediumGray,
+                  border: `4px solid ${benefit.color}`,
                   borderRadius: 20,
                   padding: spacing.lg,
-                  backdropFilter: 'blur(10px)',
-                  boxShadow: `0 8px 32px ${benefit.color}40`,
+                  boxShadow: `0 0 40px ${benefit.color}80, inset 0 0 20px ${benefit.color}20`,
                   height: '100%',
                 }}
               >
@@ -253,7 +251,7 @@ export const Chapter3Causal: React.FC = () => {
                   style={{
                     ...typography.body,
                     fontSize: 28,
-                    color: colors.neutral.gray200,
+                    color: colors.neutral.white,
                     margin: 0,
                   }}
                 >
@@ -266,59 +264,45 @@ export const Chapter3Causal: React.FC = () => {
       </div>
 
       <Subtitle
-        text="因果关系图：最高效的决策可视化"
+        text="因果关系图是最高效的决策可视化方式"
         startFrame={0}
-        endFrame={fps * 2}
+        endFrame={fps * 5.8}
         highlight={['因果关系图', '最高效']}
       />
 
       <Subtitle
-        text="贝叶斯网络展现变量间的因果关系和概率"
-        startFrame={fps * 2}
-        endFrame={fps * 4}
+        text="贝叶斯网络展示变量之间的因果关系"
+        startFrame={fps * 6}
+        endFrame={fps * 15.8}
         highlight={['贝叶斯网络', '因果关系']}
       />
 
       <Subtitle
-        text="节点代表变量，有向边代表因果影响"
-        startFrame={fps * 4}
-        endFrame={fps * 6}
-        highlight={['节点', '有向边', '因果影响']}
-      />
-
-      <Subtitle
-        text="数据流动显示信息如何在系统中传播"
-        startFrame={fps * 6}
-        endFrame={fps * 8}
-        highlight={['数据流动', '传播']}
-      />
-
-      <Subtitle
         text="为什么因果图最有效？三大核心优势"
-        startFrame={fps * 8}
-        endFrame={fps * 10}
+        startFrame={fps * 16}
+        endFrame={fps * 21.8}
         highlight={['三大核心优势']}
       />
 
       <Subtitle
-        text="直接映射人类的因果思维模式，减少认知转换"
-        startFrame={fps * 10}
-        endFrame={fps * 12}
-        highlight={['因果思维', '减少认知转换']}
+        text="优势1：符合人类天生的因果思维模式"
+        startFrame={fps * 22}
+        endFrame={fps * 27.8}
+        highlight={['因果思维模式']}
       />
 
       <Subtitle
-        text="支持反事实推理：如果改变某个变量会怎样？"
-        startFrame={fps * 12}
-        endFrame={fps * 14}
-        highlight={['反事实推理', '改变变量']}
+        text="优势2：支持反事实推理，探索'如果...会怎样'"
+        startFrame={fps * 28}
+        endFrame={fps * 34.8}
+        highlight={['反事实推理']}
       />
 
       <Subtitle
-        text="大幅减少推理步骤，从5步简化到2步"
-        startFrame={fps * 14}
-        endFrame={fps * 17}
-        highlight={['减少推理', '5步到2步']}
+        text="优势3：大幅减少推理步骤，从5步简化到2步"
+        startFrame={fps * 35}
+        endFrame={fps * 47.8}
+        highlight={['5步简化到2步']}
       />
     </AbsoluteFill>
   );

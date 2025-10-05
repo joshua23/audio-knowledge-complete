@@ -9,13 +9,13 @@ function App() {
           可视化决策效能论 - 视频预览
         </h1>
         <p className="text-gray-300 mb-8 text-center text-lg">
-          一个25分钟的完整动态信息图表视频
+          一个6分钟的动态信息图表视频，带完整中文旁白和背景音乐
         </p>
 
         <div className="bg-black rounded-lg overflow-hidden shadow-2xl">
           <Player
             component={VideoComposition}
-            durationInFrames={90000}
+            durationInFrames={363 * 60}
             compositionWidth={1920}
             compositionHeight={1080}
             fps={60}
@@ -30,10 +30,10 @@ function App() {
         <div className="mt-8 grid grid-cols-3 gap-6 text-white">
           <div className="bg-gray-800 p-6 rounded-lg">
             <h3 className="text-xl font-bold mb-2">视频信息</h3>
-            <p className="text-gray-300">时长: 25分钟 (1500秒)</p>
+            <p className="text-gray-300">时长: 6分钟 (360秒)</p>
             <p className="text-gray-300">分辨率: 1920x1080</p>
             <p className="text-gray-300">帧率: 60 FPS</p>
-            <p className="text-green-400 text-sm mt-2">✓ 背景音乐已集成</p>
+            <p className="text-green-400 text-sm mt-2">✓ 旁白音频已生成</p>
           </div>
 
           <div className="bg-gray-800 p-6 rounded-lg">

@@ -18,7 +18,7 @@ export const BackgroundParticles: React.FC<{ count?: number }> = ({ count = 50 }
     y: (i * 789012) % height,
     size: 2 + (i % 4),
     speed: 0.2 + (i % 10) * 0.1,
-    color: [colors.primary.blue, colors.secondary.green, colors.accent.orange][i % 3],
+    color: [colors.primary.neonGreen, colors.accent.cyan, colors.primary.electricGreen][i % 3],
   }));
 
   return (

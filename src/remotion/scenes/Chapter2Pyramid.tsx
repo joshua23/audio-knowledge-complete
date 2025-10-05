@@ -16,39 +16,39 @@ export const Chapter2Pyramid: React.FC = () => {
       title: '规范性可视化',
       subtitle: 'Prescriptive',
       description: '直接建议"你应该做什么"',
-      example: '优化结果展示、推荐系统、自动化决策仪表盘',
-      color: colors.accent.red,
+      example: '优化结果、推荐系统、自动化决策',
+      color: colors.accent.magenta,
       icon: Sparkles,
       efficiency: '最高效能',
       delay: 1,
-      height: 180,
-      width: 400,
+      height: 140,
+      width: 500,
     },
     {
       number: 3,
       title: '预测性可视化',
       subtitle: 'Predictive',
       description: '展现"如果-那么"关系',
-      example: '情景模拟、敏感性分析、决策树可视化',
-      color: colors.accent.orange,
+      example: '情景模拟、敏感性分析、决策树',
+      color: colors.accent.yellow,
       icon: TrendingUp,
       efficiency: '高效能',
       delay: 2.5,
-      height: 200,
-      width: 600,
+      height: 150,
+      width: 650,
     },
     {
       number: 2,
       title: '诊断性可视化',
       subtitle: 'Diagnostic',
       description: '告诉你"问题在哪"',
-      example: '热力图、异常检测高亮、对比分析',
-      color: colors.secondary.green,
+      example: '热力图、异常检测、对比分析',
+      color: colors.accent.cyan,
       icon: Activity,
       efficiency: '中等效能',
       delay: 4,
-      height: 220,
-      width: 800,
+      height: 160,
+      width: 850,
     },
     {
       number: 1,
@@ -56,11 +56,11 @@ export const Chapter2Pyramid: React.FC = () => {
       subtitle: 'Descriptive',
       description: '仅展示数据本身',
       example: '柱状图、饼图、折线图',
-      color: colors.primary.blue,
+      color: colors.primary.neonGreen,
       icon: BarChart3,
       efficiency: '最低效能',
       delay: 5.5,
-      height: 240,
+      height: 170,
       width: 1000,
     },
   ];
@@ -78,18 +78,17 @@ export const Chapter2Pyramid: React.FC = () => {
   });
 
   return (
-    <AbsoluteFill style={{ background: colors.gradient.darkBlue }}>
-      <Sequence from={0} durationInFrames={fps * 2}><Narration audioFile="audio/narration/ch2-1.mp3" startFrom={0} volume={0.8} /></Sequence>
-      <Sequence from={fps * 2} durationInFrames={fps * 2}><Narration audioFile="audio/narration/ch2-2.mp3" startFrom={0} volume={0.8} /></Sequence>
-      <Sequence from={fps * 4} durationInFrames={fps * 2}><Narration audioFile="audio/narration/ch2-3.mp3" startFrom={0} volume={0.8} /></Sequence>
-      <Sequence from={fps * 6} durationInFrames={fps * 2}><Narration audioFile="audio/narration/ch2-4.mp3" startFrom={0} volume={0.8} /></Sequence>
-      <Sequence from={fps * 8} durationInFrames={fps * 2}><Narration audioFile="audio/narration/ch2-5.mp3" startFrom={0} volume={0.8} /></Sequence>
-      <Sequence from={fps * 10} durationInFrames={fps * 2}><Narration audioFile="audio/narration/ch2-6.mp3" startFrom={0} volume={0.8} /></Sequence>
-      <Sequence from={fps * 12} durationInFrames={fps * 2}><Narration audioFile="audio/narration/ch2-7.mp3" startFrom={0} volume={0.8} /></Sequence>
-      <Sequence from={fps * 14} durationInFrames={fps * 2}><Narration audioFile="audio/narration/ch2-8.mp3" startFrom={0} volume={0.8} /></Sequence>
-      <Sequence from={fps * 16} durationInFrames={fps * 2}><Narration audioFile="audio/narration/ch2-9.mp3" startFrom={0} volume={0.8} /></Sequence>
-      <Sequence from={fps * 18} durationInFrames={fps * 3}><Narration audioFile="audio/narration/ch2-10.mp3" startFrom={0} volume={0.8} /></Sequence>
-      <BackgroundParticles count={60} />
+    <AbsoluteFill style={{ background: colors.neutral.black }}>
+            <Sequence from={fps * 0} durationInFrames={fps * 7}><Narration audioFile="/audio/narration/ch2-1.mp3" startFrom={0} volume={0.8} /></Sequence>
+      <Sequence from={fps * 7} durationInFrames={fps * 8}><Narration audioFile="/audio/narration/ch2-2.mp3" startFrom={0} volume={0.8} /></Sequence>
+      <Sequence from={fps * 15} durationInFrames={fps * 9}><Narration audioFile="/audio/narration/ch2-3.mp3" startFrom={0} volume={0.8} /></Sequence>
+      <Sequence from={fps * 24} durationInFrames={fps * 7}><Narration audioFile="/audio/narration/ch2-4.mp3" startFrom={0} volume={0.8} /></Sequence>
+      <Sequence from={fps * 31} durationInFrames={fps * 7}><Narration audioFile="/audio/narration/ch2-5.mp3" startFrom={0} volume={0.8} /></Sequence>
+      <Sequence from={fps * 38} durationInFrames={fps * 7}><Narration audioFile="/audio/narration/ch2-6.mp3" startFrom={0} volume={0.8} /></Sequence>
+      <Sequence from={fps * 45} durationInFrames={fps * 7}><Narration audioFile="/audio/narration/ch2-7.mp3" startFrom={0} volume={0.8} /></Sequence>
+      <Sequence from={fps * 52} durationInFrames={fps * 7}><Narration audioFile="/audio/narration/ch2-8.mp3" startFrom={0} volume={0.8} /></Sequence>
+      <Sequence from={fps * 59} durationInFrames={fps * 8}><Narration audioFile="/audio/narration/ch2-9.mp3" startFrom={0} volume={0.8} /></Sequence>
+      <Sequence from={fps * 67} durationInFrames={fps * 11}><Narration audioFile="/audio/narration/ch2-10.mp3" startFrom={0} volume={0.8} /></Sequence><BackgroundParticles count={60} />
 
       <div
         style={{
@@ -111,7 +110,7 @@ export const Chapter2Pyramid: React.FC = () => {
         <p
           style={{
             ...typography.body,
-            color: colors.neutral.gray300,
+            color: colors.secondary.lightGreen,
             margin: '16px 0 0 0',
           }}
         >
@@ -138,27 +137,25 @@ export const Chapter2Pyramid: React.FC = () => {
           });
 
           const Icon = level.icon;
-          const yOffset = index * 160;
 
           return (
             <div
               key={index}
               style={{
                 opacity: levelProgress,
-                transform: `translateY(${(1 - levelProgress) * 50}px) scale(${levelProgress})`,
-                marginBottom: spacing.sm,
+                transform: `translateY(${(1 - levelProgress) * 30}px) scale(${levelProgress})`,
+                marginBottom: 8,
               }}
             >
               <div
                 style={{
                   width: level.width,
                   height: level.height,
-                  background: `linear-gradient(135deg, ${level.color}30, ${level.color}50)`,
+                  background: colors.neutral.mediumGray,
                   border: `4px solid ${level.color}`,
                   borderRadius: 20,
-                  padding: `${spacing.md}px ${spacing.lg}px`,
-                  backdropFilter: 'blur(10px)',
-                  boxShadow: `0 8px 32px ${level.color}60`,
+                  padding: `${spacing.sm}px ${spacing.md}px`,
+                  boxShadow: `0 0 40px ${level.color}80, inset 0 0 20px ${level.color}20`,
                   display: 'flex',
                   alignItems: 'center',
                   position: 'relative',
@@ -183,26 +180,26 @@ export const Chapter2Pyramid: React.FC = () => {
 
                 <div
                   style={{
-                    width: 100,
-                    height: 100,
+                    width: 70,
+                    height: 70,
                     borderRadius: '50%',
                     background: level.color,
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    marginRight: spacing.lg,
+                    marginRight: spacing.md,
                     boxShadow: `0 0 30px ${level.color}`,
                     flexShrink: 0,
                   }}
                 >
-                  <Icon size={56} color={colors.neutral.white} strokeWidth={2.5} />
+                  <Icon size={40} color={colors.neutral.white} strokeWidth={2.5} />
                 </div>
 
                 <div style={{ flex: 1 }}>
                   <h3
                     style={{
-                      ...typography.heading3,
-                      fontSize: 44,
+                      fontSize: 32,
+                      fontWeight: 700,
                       color: colors.neutral.white,
                       margin: 0,
                     }}
@@ -211,29 +208,32 @@ export const Chapter2Pyramid: React.FC = () => {
                   </h3>
                   <p
                     style={{
-                      ...typography.caption,
-                      color: colors.neutral.gray300,
-                      margin: '4px 0 8px 0',
+                      fontSize: 16,
+                      color: colors.secondary.lightGreen,
+                      margin: '2px 0 4px 0',
+                      fontWeight: 600,
                     }}
                   >
                     {level.subtitle} · {level.efficiency}
                   </p>
                   <p
                     style={{
-                      ...typography.body,
-                      fontSize: 28,
-                      color: colors.neutral.gray200,
-                      margin: '0 0 8px 0',
+                      fontSize: 22,
+                      color: colors.neutral.white,
+                      margin: '0 0 4px 0',
                     }}
                   >
                     {level.description}
                   </p>
                   <p
                     style={{
-                      fontSize: 24,
-                      color: colors.neutral.gray400,
+                      fontSize: 16,
+                      color: colors.secondary.lightGreen,
                       margin: 0,
                       fontStyle: 'italic',
+                      lineHeight: 1.3,
+                      wordBreak: 'keep-all',
+                      fontWeight: 600,
                     }}
                   >
                     {level.example}
@@ -248,23 +248,25 @@ export const Chapter2Pyramid: React.FC = () => {
       <div
         style={{
           position: 'absolute',
-          bottom: spacing.xl,
-          right: spacing.xl,
+          bottom: spacing.lg,
+          left: spacing.xl,
           opacity: decisionTimeProgress,
           display: 'flex',
           alignItems: 'center',
-          background: 'rgba(0, 0, 0, 0.6)',
+          background: colors.neutral.mediumGray,
           borderRadius: 16,
           padding: spacing.md,
-          backdropFilter: 'blur(10px)',
+          border: `4px solid ${colors.accent.yellow}`,
+          boxShadow: `0 0 40px ${colors.accent.yellow}80, inset 0 0 20px ${colors.accent.yellow}20`,
         }}
       >
-        <Clock size={48} color={colors.accent.orange} />
+        <Clock size={40} color={colors.accent.yellow} />
         <div style={{ marginLeft: spacing.md }}>
           <p
             style={{
-              ...typography.body,
-              color: colors.neutral.gray300,
+              fontSize: 20,
+              fontWeight: 600,
+              color: colors.secondary.lightGreen,
               margin: 0,
             }}
           >
@@ -272,7 +274,8 @@ export const Chapter2Pyramid: React.FC = () => {
           </p>
           <p
             style={{
-              ...typography.heading3,
+              fontSize: 28,
+              fontWeight: 700,
               color: colors.neutral.white,
               margin: '8px 0 0 0',
             }}
@@ -285,70 +288,70 @@ export const Chapter2Pyramid: React.FC = () => {
       <Subtitle
         text="可视化的决策效能金字塔：从低效到高效的四个层级"
         startFrame={0}
-        endFrame={fps * 2}
+        endFrame={fps * 6.8}
         highlight={['效能金字塔', '四个层级']}
       />
 
       <Subtitle
         text="Level 1 描述性：用户需要自己完成全部认知链条"
-        startFrame={fps * 2}
-        endFrame={fps * 4}
+        startFrame={fps * 7}
+        endFrame={fps * 14.8}
         highlight={['描述性', '全部认知链条']}
       />
 
       <Subtitle
         text="柱状图和饼图只展示数据，决策者需要自己分析原因"
-        startFrame={fps * 4}
-        endFrame={fps * 6}
+        startFrame={fps * 15}
+        endFrame={fps * 23.8}
         highlight={['只展示数据', '自己分析']}
       />
 
       <Subtitle
         text="Level 2 诊断性：自动标注需要注意的地方"
-        startFrame={fps * 6}
-        endFrame={fps * 8}
+        startFrame={fps * 24}
+        endFrame={fps * 30.8}
         highlight={['诊断性', '自动标注']}
       />
 
       <Subtitle
         text="热力图高亮问题区域，但仍需用户设计解决方案"
-        startFrame={fps * 8}
-        endFrame={fps * 10}
+        startFrame={fps * 31}
+        endFrame={fps * 37.8}
         highlight={['高亮问题', '用户设计']}
       />
 
       <Subtitle
         text="Level 3 预测性：展现不同行动的后果"
-        startFrame={fps * 10}
-        endFrame={fps * 12}
+        startFrame={fps * 38}
+        endFrame={fps * 44.8}
         highlight={['预测性', '行动后果']}
       />
 
       <Subtitle
         text="交互式模拟让用户探索'如果-那么'的关系"
-        startFrame={fps * 12}
-        endFrame={fps * 14}
+        startFrame={fps * 45}
+        endFrame={fps * 51.8}
         highlight={['交互式模拟', '如果-那么']}
       />
 
       <Subtitle
         text="Level 4 规范性：直接推荐最优行动方案"
-        startFrame={fps * 14}
-        endFrame={fps * 16}
+        startFrame={fps * 52}
+        endFrame={fps * 58.8}
         highlight={['规范性', '最优行动']}
       />
 
       <Subtitle
         text="AI驱动的推荐系统，决策者只需确认或微调"
-        startFrame={fps * 16}
-        endFrame={fps * 18}
+        startFrame={fps * 59}
+        endFrame={fps * 66.8}
         highlight={['AI驱动', '确认或微调']}
       />
 
       <Subtitle
         text="层级越高，认知负荷越低，决策速度越快"
-        startFrame={fps * 18}
-        endFrame={fps * 21}
+        startFrame={fps * 67}
+        endFrame={fps * 77.8}
         highlight={['认知负荷越低', '决策速度越快']}
       />
     </AbsoluteFill>

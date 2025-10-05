@@ -17,21 +17,21 @@ export const Chapter7Conclusion: React.FC = () => {
       icon: GitBranch,
       title: '因果性',
       description: '明确显示变量间的因果关系',
-      color: colors.primary.blue,
+      color: colors.primary.neonGreen,
       delay: 1,
     },
     {
       icon: MousePointer,
       title: '交互性',
       description: '允许探索"如果...会怎样"',
-      color: colors.secondary.green,
+      color: colors.accent.cyan,
       delay: 1.5,
     },
     {
       icon: TrendingUp,
       title: '预测性',
       description: '展现行动的后果',
-      color: colors.accent.orange,
+      color: colors.accent.yellow,
       delay: 2,
     },
   ];
@@ -55,12 +55,11 @@ export const Chapter7Conclusion: React.FC = () => {
   );
 
   return (
-    <AbsoluteFill style={{ background: colors.gradient.darkBlue }}>
-      <Sequence from={0} durationInFrames={fps * 2}><Narration audioFile="audio/narration/ch7-1.mp3" startFrom={0} volume={0.8} /></Sequence>
-      <Sequence from={fps * 2} durationInFrames={fps * 2}><Narration audioFile="audio/narration/ch7-2.mp3" startFrom={0} volume={0.8} /></Sequence>
-      <Sequence from={fps * 4} durationInFrames={fps * 2}><Narration audioFile="audio/narration/ch7-3.mp3" startFrom={0} volume={0.8} /></Sequence>
-      <Sequence from={fps * 6} durationInFrames={fps * 3}><Narration audioFile="audio/narration/ch7-4.mp3" startFrom={0} volume={0.8} /></Sequence>
-      <BackgroundParticles count={100} />
+    <AbsoluteFill style={{ background: colors.neutral.black }}>
+            <Sequence from={fps * 0} durationInFrames={fps * 6}><Narration audioFile="/audio/narration/ch7-1.mp3" startFrom={0} volume={0.8} /></Sequence>
+      <Sequence from={fps * 6} durationInFrames={fps * 14}><Narration audioFile="/audio/narration/ch7-2.mp3" startFrom={0} volume={0.8} /></Sequence>
+      <Sequence from={fps * 20} durationInFrames={fps * 8}><Narration audioFile="/audio/narration/ch7-3.mp3" startFrom={0} volume={0.8} /></Sequence>
+      <Sequence from={fps * 28} durationInFrames={fps * 8}><Narration audioFile="/audio/narration/ch7-4.mp3" startFrom={0} volume={0.8} /></Sequence><BackgroundParticles count={100} />
 
       <div
         style={{
@@ -73,7 +72,7 @@ export const Chapter7Conclusion: React.FC = () => {
         <h2 style={{ ...typography.heading1, color: colors.neutral.white, margin: 0 }}>
           核心结论
         </h2>
-        <p style={{ ...typography.body, color: colors.neutral.gray300, margin: '16px 0 0 0' }}>
+        <p style={{ ...typography.body, color: colors.secondary.lightGreen, margin: '16px 0 0 0' }}>
           最直接帮助决策的可视化
         </p>
       </div>
@@ -81,13 +80,13 @@ export const Chapter7Conclusion: React.FC = () => {
       <div
         style={{
           position: 'absolute',
-          top: '28%',
+          top: '22%',
           left: '50%',
           transform: 'translateX(-50%)',
           width: '85%',
           display: 'flex',
           justifyContent: 'space-between',
-          gap: spacing.lg,
+          gap: spacing.md,
         }}
       >
         {keyFeatures.map((feature, index) => {
@@ -110,38 +109,37 @@ export const Chapter7Conclusion: React.FC = () => {
             >
               <div
                 style={{
-                  background: `linear-gradient(135deg, ${feature.color}20, ${feature.color}40)`,
+                  background: colors.neutral.mediumGray,
                   border: `4px solid ${feature.color}`,
-                  borderRadius: 24,
-                  padding: spacing.xl,
-                  backdropFilter: 'blur(10px)',
-                  boxShadow: `0 8px 40px ${feature.color}60`,
+                  borderRadius: 16,
+                  padding: spacing.md,
+                  boxShadow: `0 0 40px ${feature.color}80, inset 0 0 20px ${feature.color}20`,
                   textAlign: 'center',
                   height: '100%',
                 }}
               >
                 <div
                   style={{
-                    width: 120,
-                    height: 120,
+                    width: 70,
+                    height: 70,
                     borderRadius: '50%',
                     background: feature.color,
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    margin: `0 auto ${spacing.lg}px`,
+                    margin: `0 auto ${spacing.sm}px`,
                     boxShadow: `0 0 40px ${feature.color}`,
                   }}
                 >
-                  <Icon size={72} color={colors.neutral.white} strokeWidth={2.5} />
+                  <Icon size={42} color={colors.neutral.white} strokeWidth={2.5} />
                 </div>
 
                 <h3
                   style={{
-                    ...typography.heading2,
-                    fontSize: 52,
+                    fontSize: 32,
+                    fontWeight: 700,
                     color: colors.neutral.white,
-                    margin: '0 0 16px 0',
+                    margin: '0 0 8px 0',
                   }}
                 >
                   {feature.title}
@@ -149,10 +147,11 @@ export const Chapter7Conclusion: React.FC = () => {
 
                 <p
                   style={{
-                    ...typography.body,
-                    fontSize: 32,
-                    color: colors.neutral.gray200,
+                    fontSize: 22,
+                    color: colors.neutral.white,
                     margin: 0,
+                    lineHeight: 1.3,
+                    fontWeight: 600,
                   }}
                 >
                   {feature.description}
@@ -166,7 +165,7 @@ export const Chapter7Conclusion: React.FC = () => {
       <div
         style={{
           position: 'absolute',
-          top: '58%',
+          top: '52%',
           left: '50%',
           transform: 'translateX(-50%)',
           width: '88%',
@@ -175,21 +174,20 @@ export const Chapter7Conclusion: React.FC = () => {
       >
         <div
           style={{
-            background: `linear-gradient(135deg, ${colors.accent.orange}30, ${colors.accent.red}30)`,
-            border: `5px solid ${colors.accent.orange}`,
-            borderRadius: 28,
-            padding: spacing.xl,
-            backdropFilter: 'blur(10px)',
-            boxShadow: `0 12px 60px ${colors.accent.orange}${Math.floor(glowIntensity * 100)}`,
+            background: colors.neutral.mediumGray,
+            border: `4px solid ${colors.accent.yellow}`,
+            borderRadius: 20,
+            padding: spacing.lg,
+            boxShadow: `0 0 60px ${colors.accent.yellow}${Math.floor(glowIntensity * 100)}, inset 0 0 20px ${colors.accent.yellow}20`,
             textAlign: 'center',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: spacing.md }}>
-            <Award size={64} color={colors.accent.orange} />
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: spacing.sm }}>
+            <Award size={48} color={colors.accent.yellow} />
             <h3
               style={{
                 ...typography.heading2,
-                fontSize: 56,
+                fontSize: 42,
                 color: colors.neutral.white,
                 margin: `0 0 0 ${spacing.md}px`,
               }}
@@ -200,10 +198,10 @@ export const Chapter7Conclusion: React.FC = () => {
           <p
             style={{
               ...typography.heading3,
-              fontSize: 48,
+              fontSize: 36,
               color: colors.neutral.white,
               margin: 0,
-              lineHeight: 1.5,
+              lineHeight: 1.4,
             }}
           >
             可视化的价值 = 缩短从"看到信息"到"知道怎么做"的距离
@@ -214,7 +212,7 @@ export const Chapter7Conclusion: React.FC = () => {
       <div
         style={{
           position: 'absolute',
-          bottom: '8%',
+          bottom: '3%',
           left: '50%',
           transform: 'translateX(-50%)',
           opacity: finalProgress,
@@ -222,18 +220,17 @@ export const Chapter7Conclusion: React.FC = () => {
       >
         <div
           style={{
-            background: `linear-gradient(135deg, ${colors.primary.blue}40, ${colors.secondary.green}40)`,
-            border: `4px solid ${colors.secondary.green}`,
-            borderRadius: 24,
-            padding: `${spacing.lg}px ${spacing.xxl}px`,
-            backdropFilter: 'blur(10px)',
-            boxShadow: `0 8px 40px ${colors.secondary.green}60`,
+            background: colors.neutral.mediumGray,
+            border: `4px solid ${colors.accent.cyan}`,
+            borderRadius: 16,
+            padding: `${spacing.md}px ${spacing.xl}px`,
+            boxShadow: `0 0 40px ${colors.accent.cyan}80, inset 0 0 20px ${colors.accent.cyan}20`,
           }}
         >
           <p
             style={{
-              ...typography.heading3,
-              fontSize: 44,
+              fontSize: 32,
+              fontWeight: 600,
               color: colors.neutral.white,
               margin: 0,
               textAlign: 'center',
@@ -247,28 +244,28 @@ export const Chapter7Conclusion: React.FC = () => {
       <Subtitle
         text="最直接帮助决策的可视化：三大核心特征"
         startFrame={0}
-        endFrame={fps * 2}
+        endFrame={fps * 5.8}
         highlight={['三大核心特征']}
       />
 
       <Subtitle
         text="因果性、交互性、预测性缺一不可"
-        startFrame={fps * 2}
-        endFrame={fps * 4}
+        startFrame={fps * 6}
+        endFrame={fps * 19.8}
         highlight={['因果性', '交互性', '预测性']}
       />
 
       <Subtitle
         text="黄金法则：缩短从感知到行动的认知距离"
-        startFrame={fps * 4}
-        endFrame={fps * 6}
+        startFrame={fps * 20}
+        endFrame={fps * 27.8}
         highlight={['黄金法则', '认知距离']}
       />
 
       <Subtitle
         text="贝叶斯网络和系统动力学是最佳实践"
-        startFrame={fps * 6}
-        endFrame={fps * 9}
+        startFrame={fps * 28}
+        endFrame={fps * 35.8}
         highlight={['贝叶斯网络', '系统动力学', '最佳实践']}
       />
     </AbsoluteFill>

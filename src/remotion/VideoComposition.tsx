@@ -10,24 +10,27 @@ import { Chapter7Conclusion } from './scenes/Chapter7Conclusion';
 import { EndingCredits } from './scenes/EndingCredits';
 import { BackgroundMusic } from './components/BackgroundMusic';
 import { audioConfig } from './design/audioConfig';
+import { Logo } from './components/Logo';
 
 export const VideoComposition: React.FC = () => {
   const fps = 60;
 
   const timing = {
-    opening: { start: 0, duration: 60 * fps },
-    chapter1: { start: 60 * fps, duration: 180 * fps },
-    chapter2: { start: 240 * fps, duration: 360 * fps },
-    chapter3: { start: 600 * fps, duration: 300 * fps },
-    chapter4: { start: 900 * fps, duration: 240 * fps },
-    chapter5: { start: 1140 * fps, duration: 240 * fps },
-    chapter6: { start: 1380 * fps, duration: 180 * fps },
-    chapter7: { start: 1560 * fps, duration: 120 * fps },
-    ending: { start: 1680 * fps, duration: 120 * fps },
+    opening: { start: 0 * fps, duration: 12 * fps },
+    chapter1: { start: 12 * fps, duration: 42 * fps },
+    chapter2: { start: 54 * fps, duration: 78 * fps },
+    chapter3: { start: 132 * fps, duration: 48 * fps },
+    chapter4: { start: 180 * fps, duration: 52 * fps },
+    chapter5: { start: 232 * fps, duration: 45 * fps },
+    chapter6: { start: 277 * fps, duration: 41 * fps },
+    chapter7: { start: 318 * fps, duration: 36 * fps },
+    ending: { start: 354 * fps, duration: 9 * fps },
   };
 
   return (
-    <AbsoluteFill style={{ backgroundColor: '#0a0e27' }}>
+    <AbsoluteFill style={{ backgroundColor: '#000000' }}>
+      <Logo size={120} opacity={0.85} />
+
       <Sequence from={timing.opening.start} durationInFrames={timing.opening.duration}>
         <OpeningSequence />
       </Sequence>
@@ -66,8 +69,9 @@ export const VideoComposition: React.FC = () => {
 
       <Sequence from={timing.opening.start} durationInFrames={timing.opening.duration}>
         <BackgroundMusic
-          src={staticFile(audioConfig.backgroundMusic.opening.url)}
-          volume={audioConfig.backgroundMusic.opening.volume}
+          src={staticFile('/audio/opening.mp3')}
+          volume={0.25}
+          startFrom={0}
         />
       </Sequence>
 
@@ -80,20 +84,22 @@ export const VideoComposition: React.FC = () => {
           timing.chapter4.duration +
           timing.chapter5.duration +
           timing.chapter6.duration +
-          timing.chapter7.duration
+          timing.chapter7.duration - fps * 20
         }
       >
         <BackgroundMusic
-          src={staticFile(audioConfig.backgroundMusic.chapters.url)}
-          volume={audioConfig.backgroundMusic.chapters.volume}
+          src={staticFile('/audio/chapters.mp3')}
+          volume={0.15}
+          startFrom={0}
           loop={true}
         />
       </Sequence>
 
-      <Sequence from={timing.ending.start} durationInFrames={timing.ending.duration}>
+      <Sequence from={timing.chapter7.start + timing.chapter7.duration - fps * 20} durationInFrames={fps * 20 + timing.ending.duration}>
         <BackgroundMusic
-          src={staticFile(audioConfig.backgroundMusic.conclusion.url)}
-          volume={audioConfig.backgroundMusic.conclusion.volume}
+          src={staticFile('/audio/conclusion.mp3')}
+          volume={0.25}
+          startFrom={0}
         />
       </Sequence>
     </AbsoluteFill>

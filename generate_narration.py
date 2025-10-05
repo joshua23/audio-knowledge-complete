@@ -10,8 +10,22 @@ from pathlib import Path
 from urllib import request
 from urllib.error import HTTPError
 
-AZURE_KEY = "715e60a7d4504c69b9e5adb833f6bf01"
-AZURE_REGION = "eastus"
+import sys
+
+# 从环境变量读取 Azure 凭据
+AZURE_KEY = os.getenv("AZURE_SPEECH_KEY")
+AZURE_REGION = os.getenv("AZURE_SPEECH_REGION", "eastus")
+
+if not AZURE_KEY:
+    print("错误: 未设置 AZURE_SPEECH_KEY 环境变量")
+    print("\n请先配置环境变量:")
+    print("  export AZURE_SPEECH_KEY='your_key'")
+    print("  export AZURE_SPEECH_REGION='eastus'")
+    print("\n或创建 .env 文件并添加:")
+    print("  AZURE_SPEECH_KEY=your_key")
+    print("  AZURE_SPEECH_REGION=eastus")
+    sys.exit(1)
+
 AZURE_ENDPOINT = f"https://{AZURE_REGION}.tts.speech.microsoft.com/cognitiveservices/v1"
 
 OUTPUT_DIR = "public/audio/narration"

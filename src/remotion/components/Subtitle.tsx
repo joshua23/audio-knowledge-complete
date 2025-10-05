@@ -31,7 +31,7 @@ export const Subtitle: React.FC<SubtitleProps> = ({
   );
 
   const positionStyles = {
-    bottom: { bottom: 120, left: 0, right: 0 },
+    bottom: { bottom: 40, left: 0, right: 0 },
     top: { top: 120, left: 0, right: 0 },
     center: { top: '50%', left: 0, right: 0, transform: 'translateY(-50%)' },
   };
@@ -54,9 +54,9 @@ export const Subtitle: React.FC<SubtitleProps> = ({
           <span
             key={index}
             style={{
-              color: colors.accent.orange,
-              fontWeight: 700,
-              textShadow: `0 0 20px ${colors.accent.orange}`,
+              color: colors.primary.neonGreen,
+              fontWeight: 800,
+              textShadow: `0 0 25px ${colors.primary.neonGreen}`,
             }}
           >
             {word}
@@ -81,15 +81,16 @@ export const Subtitle: React.FC<SubtitleProps> = ({
         textAlign: 'center',
         padding: '0 120px',
         opacity,
+        zIndex: 100,
       }}
     >
       <div
         style={{
           display: 'inline-block',
-          backgroundColor: 'rgba(0, 0, 0, 0.8)',
+          backgroundColor: colors.neutral.mediumGray,
           padding: '24px 48px',
-          borderRadius: 16,
-          backdropFilter: 'blur(10px)',
+          borderRadius: 12,
+          border: `2px solid ${colors.neutral.lightGray}`,
         }}
       >
         <p

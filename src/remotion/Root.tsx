@@ -1,4 +1,4 @@
-import { Composition } from 'remotion';
+import { Composition, registerRoot } from 'remotion';
 import { VideoComposition } from './VideoComposition';
 
 export const RemotionRoot: React.FC = () => {
@@ -7,7 +7,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="DecisionEffectivenessTheory"
         component={VideoComposition}
-        durationInFrames={90000}
+        durationInFrames={363 * 60}
         fps={60}
         width={1920}
         height={1080}
@@ -16,3 +16,5 @@ export const RemotionRoot: React.FC = () => {
     </>
   );
 };
+
+registerRoot(RemotionRoot);

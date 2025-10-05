@@ -12,7 +12,7 @@ export const BackgroundMusic: React.FC<BackgroundMusicProps> = ({
   src,
   volume = 0.3,
   startFrom = 0,
-  loop = true,
+  loop = false,
 }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();

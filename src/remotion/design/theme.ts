@@ -1,35 +1,32 @@
 export const colors = {
   primary: {
-    blue: '#2563eb',
-    lightBlue: '#60a5fa',
-    darkBlue: '#1e40af',
+    neonGreen: '#00ff41',      // 荧光绿 - main accent
+    electricGreen: '#39ff14',  // 电光绿 - highlights
+    darkGreen: '#00cc33',      // 深荧光绿 - secondary
   },
   secondary: {
-    green: '#10b981',
-    lightGreen: '#34d399',
-    darkGreen: '#059669',
-  },
-  accent: {
-    orange: '#f59e0b',
-    lightOrange: '#fbbf24',
-    red: '#ef4444',
-    lightRed: '#f87171',
+    lightGreen: '#b8f3cd',     // 淡绿色 - soft accents
+    mintGreen: '#98e4b8',      // 薄荷绿 - subtle highlights
+    paleGreen: '#d4f4dd',      // 浅绿色 - backgrounds
   },
   neutral: {
-    white: '#ffffff',
-    gray100: '#f3f4f6',
-    gray200: '#e5e7eb',
-    gray300: '#d1d5db',
-    gray700: '#374151',
-    gray800: '#1f2937',
-    gray900: '#111827',
-    dark: '#0a0e27',
+    black: '#000000',          // 纯黑 - primary background
+    darkGray: '#0a0a0a',       // 深灰黑 - secondary bg
+    mediumGray: '#1a1a1a',     // 中灰 - cards/panels
+    lightGray: '#2a2a2a',      // 浅灰 - borders
+    white: '#ffffff',          // 纯白 - text
+    offWhite: '#f5f5f5',       // 米白 - secondary text
+  },
+  accent: {
+    cyan: '#00ffff',           // 青色 - data viz
+    magenta: '#ff00ff',        // 品红 - warnings
+    yellow: '#ffff00',         // 黄色 - highlights
   },
   gradient: {
-    bluePurple: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-    blueGreen: 'linear-gradient(135deg, #2563eb 0%, #10b981 100%)',
-    orangeRed: 'linear-gradient(135deg, #f59e0b 0%, #ef4444 100%)',
-    darkBlue: 'linear-gradient(135deg, #1e3a8a 0%, #0a0e27 100%)',
+    neonGlow: 'linear-gradient(135deg, #00ff41 0%, #00ffff 100%)',
+    darkNeon: 'linear-gradient(135deg, #000000 0%, #00ff41 100%)',
+    greenGlow: 'linear-gradient(135deg, #39ff14 0%, #00cc33 100%)',
+    blackFade: 'linear-gradient(180deg, #000000 0%, #0a0a0a 100%)',
   },
 };
 
@@ -37,37 +34,51 @@ export const typography = {
   title: {
     fontSize: 120,
     fontWeight: 900,
-    lineHeight: 1.2,
+    lineHeight: 1.1,
+    fontFamily: '"Inter", "SF Pro Display", -apple-system, system-ui, sans-serif',
+    letterSpacing: '-0.03em',
   },
   heading1: {
     fontSize: 80,
-    fontWeight: 800,
-    lineHeight: 1.3,
+    fontWeight: 900,
+    lineHeight: 1.2,
+    fontFamily: '"Inter", "SF Pro Display", -apple-system, system-ui, sans-serif',
+    letterSpacing: '-0.025em',
   },
   heading2: {
     fontSize: 60,
-    fontWeight: 700,
-    lineHeight: 1.4,
+    fontWeight: 800,
+    lineHeight: 1.2,
+    fontFamily: '"Inter", "SF Pro Display", -apple-system, system-ui, sans-serif',
+    letterSpacing: '-0.02em',
   },
   heading3: {
     fontSize: 48,
-    fontWeight: 700,
-    lineHeight: 1.4,
+    fontWeight: 800,
+    lineHeight: 1.3,
+    fontFamily: '"Inter", "SF Pro Display", -apple-system, system-ui, sans-serif',
+    letterSpacing: '-0.015em',
   },
   body: {
     fontSize: 36,
     fontWeight: 500,
-    lineHeight: 1.6,
+    lineHeight: 1.5,
+    fontFamily: '"Inter", -apple-system, system-ui, sans-serif',
+    letterSpacing: '-0.01em',
   },
   caption: {
     fontSize: 28,
     fontWeight: 400,
-    lineHeight: 1.5,
+    lineHeight: 1.4,
+    fontFamily: '"Inter", -apple-system, system-ui, sans-serif',
+    letterSpacing: '0em',
   },
   subtitle: {
     fontSize: 42,
-    fontWeight: 600,
-    lineHeight: 1.5,
+    fontWeight: 700,
+    lineHeight: 1.4,
+    fontFamily: '"Inter", -apple-system, system-ui, sans-serif',
+    letterSpacing: '-0.01em',
   },
 };
 

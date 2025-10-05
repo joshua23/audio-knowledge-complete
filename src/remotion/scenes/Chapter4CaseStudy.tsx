@@ -20,7 +20,7 @@ export const Chapter4CaseStudy: React.FC = () => {
       features: ['近30天销量趋势', '各品类占比', '竞争对手价格'],
       userThinking: ['销量下降原因？', '降价带来多少销量？', '竞争对手会跟进吗？'],
       decisionTime: '30-60分钟',
-      color: colors.primary.blue,
+      color: colors.primary.neonGreen,
       delay: 1,
     },
     {
@@ -30,7 +30,7 @@ export const Chapter4CaseStudy: React.FC = () => {
       features: ['交互式价格调整', '实时预测曲线', '敏感性分析'],
       userThinking: ['直接看到降价后果', '快速尝试多个方案'],
       decisionTime: '5-10分钟',
-      color: colors.secondary.green,
+      color: colors.accent.cyan,
       delay: 2,
     },
     {
@@ -40,19 +40,18 @@ export const Chapter4CaseStudy: React.FC = () => {
       features: ['AI推荐方案', '历史效果分布', '风险提示'],
       userThinking: ['推荐是否合理？', '特殊情况考虑？'],
       decisionTime: '2-5分钟',
-      color: colors.accent.orange,
+      color: colors.accent.yellow,
       delay: 3,
     },
   ];
 
   return (
-    <AbsoluteFill style={{ background: colors.gradient.darkBlue }}>
-      <Sequence from={0} durationInFrames={fps * 2}><Narration audioFile="audio/narration/ch4-1.mp3" startFrom={0} volume={0.8} /></Sequence>
-      <Sequence from={fps * 2} durationInFrames={fps * 2}><Narration audioFile="audio/narration/ch4-2.mp3" startFrom={0} volume={0.8} /></Sequence>
-      <Sequence from={fps * 4} durationInFrames={fps * 2}><Narration audioFile="audio/narration/ch4-3.mp3" startFrom={0} volume={0.8} /></Sequence>
-      <Sequence from={fps * 6} durationInFrames={fps * 2}><Narration audioFile="audio/narration/ch4-4.mp3" startFrom={0} volume={0.8} /></Sequence>
-      <Sequence from={fps * 8} durationInFrames={fps * 3}><Narration audioFile="audio/narration/ch4-5.mp3" startFrom={0} volume={0.8} /></Sequence>
-      <BackgroundParticles count={60} />
+    <AbsoluteFill style={{ background: colors.neutral.black }}>
+            <Sequence from={fps * 0} durationInFrames={fps * 8}><Narration audioFile="/audio/narration/ch4-1.mp3" startFrom={0} volume={0.8} /></Sequence>
+      <Sequence from={fps * 8} durationInFrames={fps * 10}><Narration audioFile="/audio/narration/ch4-2.mp3" startFrom={0} volume={0.8} /></Sequence>
+      <Sequence from={fps * 18} durationInFrames={fps * 11}><Narration audioFile="/audio/narration/ch4-3.mp3" startFrom={0} volume={0.8} /></Sequence>
+      <Sequence from={fps * 29} durationInFrames={fps * 10}><Narration audioFile="/audio/narration/ch4-4.mp3" startFrom={0} volume={0.8} /></Sequence>
+      <Sequence from={fps * 39} durationInFrames={fps * 13}><Narration audioFile="/audio/narration/ch4-5.mp3" startFrom={0} volume={0.8} /></Sequence><BackgroundParticles count={60} />
 
       <div
         style={{
@@ -65,7 +64,7 @@ export const Chapter4CaseStudy: React.FC = () => {
         <h2 style={{ ...typography.heading1, color: colors.neutral.white, margin: 0 }}>
           案例研究
         </h2>
-        <p style={{ ...typography.body, color: colors.neutral.gray300, margin: '16px 0 0 0' }}>
+        <p style={{ ...typography.body, color: colors.secondary.lightGreen, margin: '16px 0 0 0' }}>
           电商平台降价促销决策对比
         </p>
       </div>
@@ -102,12 +101,11 @@ export const Chapter4CaseStudy: React.FC = () => {
             >
               <div
                 style={{
-                  background: `linear-gradient(135deg, ${approach.color}20, ${approach.color}40)`,
+                  background: colors.neutral.mediumGray,
                   border: `4px solid ${approach.color}`,
                   borderRadius: 20,
                   padding: spacing.lg,
-                  backdropFilter: 'blur(10px)',
-                  boxShadow: `0 8px 32px ${approach.color}40`,
+                  boxShadow: `0 0 40px ${approach.color}80, inset 0 0 20px ${approach.color}20`,
                   height: '100%',
                 }}
               >
@@ -162,7 +160,7 @@ export const Chapter4CaseStudy: React.FC = () => {
                     style={{
                       fontSize: 28,
                       fontWeight: 700,
-                      color: colors.neutral.gray300,
+                      color: colors.secondary.lightGreen,
                       marginBottom: 8,
                     }}
                   >
@@ -173,7 +171,7 @@ export const Chapter4CaseStudy: React.FC = () => {
                       key={idx}
                       style={{
                         fontSize: 24,
-                        color: colors.neutral.gray200,
+                        color: colors.neutral.white,
                         margin: '4px 0',
                         paddingLeft: 12,
                       }}
@@ -188,7 +186,7 @@ export const Chapter4CaseStudy: React.FC = () => {
                     style={{
                       fontSize: 28,
                       fontWeight: 700,
-                      color: colors.neutral.gray300,
+                      color: colors.secondary.lightGreen,
                       marginBottom: 8,
                     }}
                   >
@@ -199,7 +197,7 @@ export const Chapter4CaseStudy: React.FC = () => {
                       key={idx}
                       style={{
                         fontSize: 24,
-                        color: colors.neutral.gray200,
+                        color: colors.neutral.white,
                         margin: '4px 0',
                         paddingLeft: 12,
                         fontStyle: 'italic',
@@ -221,7 +219,7 @@ export const Chapter4CaseStudy: React.FC = () => {
                 >
                   <Clock size={32} color={approach.color} />
                   <div style={{ marginLeft: spacing.sm }}>
-                    <p style={{ fontSize: 20, color: colors.neutral.gray400, margin: 0 }}>
+                    <p style={{ fontSize: 20, color: colors.secondary.lightGreen, margin: 0, fontWeight: 600 }}>
                       决策时间
                     </p>
                     <p
@@ -243,38 +241,38 @@ export const Chapter4CaseStudy: React.FC = () => {
       </div>
 
       <Subtitle
-        text="电商降价决策：三种可视化方案对比"
+        text="案例：电商降价决策的三种可视化方案对比"
         startFrame={0}
-        endFrame={fps * 2}
+        endFrame={fps * 7.8}
         highlight={['三种方案']}
       />
 
       <Subtitle
-        text="方案A：传统仪表盘，用户需要大量人工分析"
-        startFrame={fps * 2}
-        endFrame={fps * 4}
-        highlight={['方案A', '人工分析']}
-      />
-
-      <Subtitle
-        text="方案B：交互模拟器，直接看到行动后果"
-        startFrame={fps * 4}
-        endFrame={fps * 6}
-        highlight={['方案B', '行动后果']}
-      />
-
-      <Subtitle
-        text="方案C：AI推荐系统，直接给出最优方案"
-        startFrame={fps * 6}
-        endFrame={fps * 8}
-        highlight={['方案C', '最优方案']}
-      />
-
-      <Subtitle
-        text="决策时间从60分钟缩短到5分钟，效率提升10倍"
+        text="方案A：传统仪表盘，决策者需要60分钟分析"
         startFrame={fps * 8}
-        endFrame={fps * 11}
-        highlight={['60分钟', '5分钟', '效率提升10倍']}
+        endFrame={fps * 17.8}
+        highlight={['60分钟']}
+      />
+
+      <Subtitle
+        text="方案B：交互式因果模拟器，15分钟完成决策"
+        startFrame={fps * 18}
+        endFrame={fps * 28.8}
+        highlight={['15分钟']}
+      />
+
+      <Subtitle
+        text="方案C：AI智能推荐系统，5分钟得出最优方案"
+        startFrame={fps * 29}
+        endFrame={fps * 38.8}
+        highlight={['5分钟']}
+      />
+
+      <Subtitle
+        text="从描述到规范，决策效率提升12倍"
+        startFrame={fps * 39}
+        endFrame={fps * 51.8}
+        highlight={['效率提升12倍']}
       />
     </AbsoluteFill>
   );

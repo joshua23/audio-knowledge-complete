@@ -1,4 +1,4 @@
-import { AbsoluteFill, useCurrentFrame, useVideoConfig, interpolate, spring } from 'remotion';
+import { AbsoluteFill, useCurrentFrame, useVideoConfig, interpolate, spring, Sequence } from 'remotion';
 import { colors, typography } from '../design/theme';
 import { BackgroundParticles } from '../components/BackgroundParticles';
 import { Subtitle } from '../components/Subtitle';
@@ -10,19 +10,19 @@ export const OpeningSequence: React.FC = () => {
   const { fps } = useVideoConfig();
 
   const titleProgress = spring({
-    frame: frame - fps * 0.5,
+    frame: frame - fps * 3.5,
     fps,
     config: springConfig,
   });
 
   const subtitleProgress = spring({
-    frame: frame - fps * 1.5,
+    frame: frame - fps * 4.5,
     fps,
     config: springConfig,
   });
 
   const questionProgress = spring({
-    frame: frame - fps * 2.5,
+    frame: frame - fps * 5.5,
     fps,
     config: springConfig,
   });
@@ -44,14 +44,16 @@ export const OpeningSequence: React.FC = () => {
   return (
     <AbsoluteFill
       style={{
-        background: colors.gradient.darkBlue,
+        background: colors.neutral.black,
       }}
     >
-      <Narration
-        audioFile="audio/narration/opening-1.mp3"
-        startFrom={3}
-        volume={0.8}
-      />
+      <Sequence from={fps * 3} durationInFrames={fps * 8}>
+        <Narration
+          audioFile="/audio/narration/opening-1.mp3"
+          startFrom={0}
+          volume={0.8}
+        />
+      </Sequence>
       <BackgroundParticles count={80} />
 
       <svg
@@ -65,8 +67,8 @@ export const OpeningSequence: React.FC = () => {
             cx={particle.x}
             cy={particle.y}
             r={particle.size}
-            fill={colors.primary.lightBlue}
-            opacity={particle.opacity}
+            fill={colors.primary.neonGreen}
+            opacity={particle.opacity * 0.6}
           />
         ))}
       </svg>
@@ -87,11 +89,7 @@ export const OpeningSequence: React.FC = () => {
             ...typography.title,
             color: colors.neutral.white,
             margin: 0,
-            textShadow: `0 0 40px ${colors.primary.blue}, 0 4px 20px rgba(0,0,0,0.8)`,
-            background: colors.gradient.blueGreen,
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            backgroundClip: 'text',
+            textShadow: `0 0 60px ${colors.primary.neonGreen}, 0 0 30px ${colors.primary.neonGreen}`,
           }}
         >
           可视化决策效能论
@@ -112,10 +110,9 @@ export const OpeningSequence: React.FC = () => {
         <h2
           style={{
             ...typography.heading2,
-            color: colors.secondary.lightGreen,
+            color: colors.primary.neonGreen,
             margin: 0,
-            fontWeight: 600,
-            textShadow: '0 2px 20px rgba(16, 185, 129, 0.5)',
+            textShadow: `0 0 30px ${colors.primary.neonGreen}`,
           }}
         >
           从认知到行动的最短路径
@@ -136,19 +133,18 @@ export const OpeningSequence: React.FC = () => {
         <div
           style={{
             display: 'inline-block',
-            backgroundColor: 'rgba(37, 99, 235, 0.1)',
-            border: `2px solid ${colors.primary.blue}`,
-            borderRadius: 20,
-            padding: '24px 48px',
-            backdropFilter: 'blur(10px)',
+            backgroundColor: colors.neutral.mediumGray,
+            border: `3px solid ${colors.primary.neonGreen}`,
+            borderRadius: 16,
+            padding: '32px 64px',
+            boxShadow: `0 0 40px ${colors.primary.neonGreen}40`,
           }}
         >
           <p
             style={{
               ...typography.heading3,
-              color: colors.neutral.white,
+              color: colors.primary.neonGreen,
               margin: 0,
-              fontWeight: 600,
             }}
           >
             核心困惑
@@ -156,8 +152,8 @@ export const OpeningSequence: React.FC = () => {
           <p
             style={{
               ...typography.body,
-              color: colors.neutral.gray200,
-              margin: '16px 0 0 0',
+              color: colors.neutral.white,
+              margin: '20px 0 0 0',
               maxWidth: 1200,
             }}
           >
@@ -169,7 +165,7 @@ export const OpeningSequence: React.FC = () => {
       <Subtitle
         text="从对人的决策帮助的最终效果角度来看"
         startFrame={fps * 3}
-        endFrame={fps * 5}
+        endFrame={fps * 10.92}
         highlight={['决策帮助', '最终效果']}
       />
     </AbsoluteFill>

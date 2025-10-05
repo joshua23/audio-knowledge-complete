@@ -8,7 +8,8 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit -p tsconfig.app.json"
+    "typecheck": "tsc --noEmit -p tsconfig.app.json",
+    "render": "remotion render src/remotion/Root.tsx DecisionEffectivenessTheory out/video.mp4"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.355",

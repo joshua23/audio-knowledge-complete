@@ -1,6 +1,7 @@
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate, Sequence } from 'remotion';
 import { colors, typography, spacing } from '../design/theme';
 import { BackgroundParticles } from '../components/BackgroundParticles';
+import { Subtitle } from '../components/Subtitle';
 import { Narration } from '../components/Narration';
 import { springConfig } from '../utils/animations';
 import { Book, Code, Lightbulb } from 'lucide-react';
@@ -20,7 +21,7 @@ export const EndingCredits: React.FC = () => {
         'Kahneman, D. (2011). Thinking, Fast and Slow',
         'Few, S. (2012). Information Dashboard Design',
       ],
-      color: colors.primary.blue,
+      color: colors.primary.neonGreen,
       delay: 1,
     },
     {
@@ -31,7 +32,7 @@ export const EndingCredits: React.FC = () => {
         'Vensim - 系统动力学',
         'D3.js, Plotly - 交互式可视化',
       ],
-      color: colors.secondary.green,
+      color: colors.accent.cyan,
       delay: 2,
     },
     {
@@ -42,7 +43,7 @@ export const EndingCredits: React.FC = () => {
         '因果关系是决策的核心',
         '缩短认知到行动的路径',
       ],
-      color: colors.accent.orange,
+      color: colors.primary.electricGreen,
       delay: 3,
     },
   ];
@@ -54,8 +55,8 @@ export const EndingCredits: React.FC = () => {
   });
 
   return (
-    <AbsoluteFill style={{ background: colors.gradient.darkBlue }}>
-      <Narration audioFile="audio/narration/ending-1.mp3" startFrom={0} volume={0.8} />
+    <AbsoluteFill style={{ background: colors.neutral.black }}>
+      <Narration audioFile="/audio/narration/ending-1.mp3" startFrom={0} volume={0.8} />
       <BackgroundParticles count={120} />
 
       <div
@@ -74,10 +75,7 @@ export const EndingCredits: React.FC = () => {
             fontSize: 100,
             color: colors.neutral.white,
             margin: 0,
-            background: colors.gradient.blueGreen,
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            backgroundClip: 'text',
+            textShadow: `0 0 60px ${colors.primary.neonGreen}`,
           }}
         >
           可视化决策效能论
@@ -85,8 +83,9 @@ export const EndingCredits: React.FC = () => {
         <p
           style={{
             ...typography.heading3,
-            color: colors.secondary.lightGreen,
+            color: colors.primary.neonGreen,
             margin: '24px 0 0 0',
+            textShadow: `0 0 30px ${colors.primary.neonGreen}`,
           }}
         >
           从认知到行动的最短路径
@@ -125,12 +124,11 @@ export const EndingCredits: React.FC = () => {
             >
               <div
                 style={{
-                  background: `linear-gradient(135deg, ${section.color}20, ${section.color}40)`,
+                  background: colors.neutral.mediumGray,
                   border: `3px solid ${section.color}`,
-                  borderRadius: 20,
+                  borderRadius: 16,
                   padding: spacing.lg,
-                  backdropFilter: 'blur(10px)',
-                  boxShadow: `0 8px 32px ${section.color}40`,
+                  boxShadow: `0 0 40px ${section.color}60`,
                   height: '100%',
                 }}
               >
@@ -173,10 +171,11 @@ export const EndingCredits: React.FC = () => {
                     key={idx}
                     style={{
                       fontSize: 22,
-                      color: colors.neutral.gray200,
+                      color: colors.neutral.white,
                       margin: '12px 0',
                       paddingLeft: 12,
                       lineHeight: 1.5,
+                      fontWeight: 400,
                     }}
                   >
                     • {item}
@@ -204,7 +203,7 @@ export const EndingCredits: React.FC = () => {
             fontSize: 52,
             color: colors.neutral.white,
             margin: 0,
-            textShadow: `0 0 30px ${colors.primary.blue}`,
+            textShadow: `0 0 40px ${colors.primary.neonGreen}`,
           }}
         >
           感谢观看
@@ -213,13 +212,20 @@ export const EndingCredits: React.FC = () => {
           style={{
             ...typography.body,
             fontSize: 32,
-            color: colors.neutral.gray300,
+            color: colors.secondary.lightGreen,
             margin: '16px 0 0 0',
           }}
         >
           让每一个决策都有数据的支持，让每一个可视化都能指引行动
         </p>
       </div>
+
+      <Subtitle
+        text="让每一个决策都有数据支持，让每一个可视化都能指引行动"
+        startFrame={0}
+        endFrame={fps * 7.5}
+        highlight={['数据支持', '指引行动']}
+      />
     </AbsoluteFill>
   );
 };
