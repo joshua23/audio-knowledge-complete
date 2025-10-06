@@ -36,12 +36,14 @@ export class VideoPlayer {
    * 初始化播放器
    * @param {Object} config - 配置参数
    */
-  initialize(config = {}) {
-    this.duration = config.duration || 0;
+  async initialize(config = {}) {
     this.chapters = config.chapters || [];
     this.onTimeUpdate = config.onTimeUpdate;
     this.onChapterChange = config.onChapterChange;
     this.onPlayStateChange = config.onPlayStateChange;
+
+    // 🔧 计算实际总时长（基于音频实际时长而非配置值）
+    await this.calculateActualDuration();
 
     // 创建画布
     this.createCanvas();
@@ -50,6 +52,58 @@ export class VideoPlayer {
     this.drawFrame(0);
 
     console.log('Video player initialized with duration:', this.duration);
+  }
+
+  /**
+   * 计算视频实际总时长（基于音频实际时长）
+   */
+  async calculateActualDuration() {
+    let totalDuration = 0;
+
+    for (const chapter of this.chapters) {
+      let chapterDuration = chapter.duration;
+
+      // 如果有音频数据，获取实际时长
+      if (chapter.audioBase64) {
+        try {
+          const actualDuration = await this.getAudioDuration(chapter.audioBase64);
+          chapterDuration = actualDuration;
+          // 🔧 将实际时长保存到章节对象中
+          chapter.actualDuration = actualDuration;
+          console.log(`[VideoPlayer] 章节 "${chapter.title}" 实际时长: ${actualDuration.toFixed(2)}s (配置: ${chapter.duration}s)`);
+        } catch (error) {
+          console.warn(`[VideoPlayer] 无法获取章节音频时长，使用配置值: ${chapter.duration}s`);
+          chapter.actualDuration = chapter.duration;
+        }
+      } else {
+        chapter.actualDuration = chapter.duration;
+      }
+
+      totalDuration += chapterDuration;
+    }
+
+    this.duration = totalDuration;
+  }
+
+  /**
+   * 获取音频实际时长
+   * @param {string} audioBase64 - Base64音频数据
+   * @returns {Promise<number>} 时长（秒）
+   */
+  async getAudioDuration(audioBase64) {
+    return new Promise((resolve, reject) => {
+      const audio = new Audio();
+
+      audio.addEventListener('loadedmetadata', () => {
+        resolve(audio.duration);
+      });
+
+      audio.addEventListener('error', (error) => {
+        reject(error);
+      });
+
+      audio.src = audioBase64;
+    });
   }
 
   /**
@@ -309,19 +363,30 @@ export class VideoPlayer {
       this.ctx.font = '40px Inter, sans-serif';
 
       // 兼容新旧数据格式
-      let contentText = '';
+      let contentLines = [];
       if (typeof chapter.content === 'string') {
         // 旧格式：content 是字符串
-        contentText = chapter.content;
+        contentLines = chapter.content.split('\n');
       } else if (typeof chapter.content === 'object' && chapter.content !== null) {
-        // 新格式：content 是对象，提取主标题和布局类型
+        // 新格式：content 是对象，提取主要内容
         const mainTitle = chapter.content.mainTitle || '';
-        const layoutType = chapter.layoutType || '';
-        contentText = `${mainTitle}\n[${layoutType}]`;
+        const subtitle = chapter.content.subtitle || '';
+        const keyPoints = chapter.content.keyPoints || [];
+        const details = chapter.content.details || '';
+
+        // 构建显示内容
+        if (mainTitle) contentLines.push(mainTitle);
+        if (subtitle) contentLines.push(subtitle);
+        if (keyPoints.length > 0) {
+          contentLines.push(...keyPoints.slice(0, 2)); // 只显示前2个要点
+        } else if (details) {
+          contentLines.push(details);
+        }
       }
 
-      const lines = contentText.split('\n').slice(0, 3);
-      lines.forEach((line, index) => {
+      // 显示最多3行内容
+      const displayLines = contentLines.slice(0, 3);
+      displayLines.forEach((line, index) => {
         const displayText = line.substring(0, 50) + (line.length > 50 ? '...' : '');
         this.ctx.fillText(displayText, 960, 500 + index * 60);
       });
@@ -363,10 +428,13 @@ export class VideoPlayer {
     let accumulatedTime = 0;
 
     for (const chapter of this.chapters) {
-      if (time >= accumulatedTime && time < accumulatedTime + chapter.duration) {
+      // 🔧 使用实际时长而不是配置时长
+      const chapterDuration = chapter.actualDuration || chapter.duration;
+
+      if (time >= accumulatedTime && time < accumulatedTime + chapterDuration) {
         return chapter;
       }
-      accumulatedTime += chapter.duration;
+      accumulatedTime += chapterDuration;
     }
 
     return null;
@@ -417,7 +485,14 @@ export class VideoPlayer {
       return;
     }
 
-    console.warn('[VideoPlayer] 章节无音频数据:', chapter?.title);
+    // 检查章节是否有旁白文本但没有音频
+    if (chapter.narration && chapter.narration.trim().length > 0) {
+      console.warn('[VideoPlayer] ⚠️ 章节有旁白文本但缺少音频:', chapter.title);
+      console.warn('[VideoPlayer] 💡 提示: 请在编辑器中重新生成音频');
+    } else {
+      console.warn('[VideoPlayer] ⚠️ 章节无旁白文本和音频:', chapter.title);
+      console.warn('[VideoPlayer] 💡 提示: 请在编辑器中为该章节添加旁白');
+    }
   }
 
   /**
@@ -586,7 +661,8 @@ export class VideoPlayer {
       if (chapter.id === chapterId) {
         return accumulatedTime;
       }
-      accumulatedTime += chapter.duration;
+      // 🔧 使用实际时长而不是配置时长
+      accumulatedTime += chapter.actualDuration || chapter.duration;
     }
 
     return null;

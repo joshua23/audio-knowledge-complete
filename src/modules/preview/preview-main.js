@@ -72,8 +72,8 @@ class PreviewApp {
       // 初始化UI
       this.initializeUI();
 
-      // 初始化播放器
-      this.initializePlayer();
+      // 初始化播放器（异步）
+      await this.initializePlayer();
 
       // 初始化字幕（异步）
       await this.initializeSubtitles();
@@ -128,8 +128,8 @@ class PreviewApp {
   /**
    * 初始化播放器
    */
-  initializePlayer() {
-    this.player.initialize({
+  async initializePlayer() {
+    await this.player.initialize({
       duration: this.project.totalDuration || 0,
       chapters: this.project.chapters || [],
       onTimeUpdate: (time) => this.handleTimeUpdate(time),

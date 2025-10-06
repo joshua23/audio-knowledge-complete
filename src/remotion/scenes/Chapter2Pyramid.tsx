@@ -293,66 +293,66 @@ export const Chapter2Pyramid: React.FC = () => {
       />
 
       <Subtitle
-        text="Level 1 描述性：用户需要自己完成全部认知链条"
+        text="Level 1：描述性可视化。用户需要自己完成全部认知链条。"
         startFrame={fps * 7}
         endFrame={fps * 14.8}
-        highlight={['描述性', '全部认知链条']}
+        highlight={['描述性可视化', '全部认知链条']}
       />
 
       <Subtitle
-        text="柱状图和饼图只展示数据，决策者需要自己分析原因"
+        text="柱状图和饼图只展示数据本身，决策者需要自己分析原因、推测后果。"
         startFrame={fps * 15}
         endFrame={fps * 23.8}
-        highlight={['只展示数据', '自己分析']}
+        highlight={['只展示数据本身', '自己分析原因']}
       />
 
       <Subtitle
-        text="Level 2 诊断性：自动标注需要注意的地方"
+        text="Level 2：诊断性可视化。自动标注需要注意的地方。"
         startFrame={fps * 24}
         endFrame={fps * 30.8}
-        highlight={['诊断性', '自动标注']}
+        highlight={['诊断性可视化', '自动标注']}
       />
 
       <Subtitle
-        text="热力图高亮问题区域，但仍需用户设计解决方案"
+        text="热力图可以高亮问题区域，但仍然需要用户自己设计解决方案。"
         startFrame={fps * 31}
         endFrame={fps * 37.8}
-        highlight={['高亮问题', '用户设计']}
+        highlight={['高亮问题区域', '用户自己设计']}
       />
 
       <Subtitle
-        text="Level 3 预测性：展现不同行动的后果"
+        text="Level 3：预测性可视化。展现不同行动的后果。"
         startFrame={fps * 38}
         endFrame={fps * 44.8}
-        highlight={['预测性', '行动后果']}
+        highlight={['预测性可视化', '行动后果']}
       />
 
       <Subtitle
-        text="交互式模拟让用户探索'如果-那么'的关系"
+        text="交互式模拟器让用户能够探索如果我这样做会发生什么的关系。"
         startFrame={fps * 45}
         endFrame={fps * 51.8}
-        highlight={['交互式模拟', '如果-那么']}
+        highlight={['交互式模拟器', '如果我这样做']}
       />
 
       <Subtitle
-        text="Level 4 规范性：直接推荐最优行动方案"
+        text="Level 4：规范性可视化。直接推荐最优行动方案。"
         startFrame={fps * 52}
         endFrame={fps * 58.8}
-        highlight={['规范性', '最优行动']}
+        highlight={['规范性可视化', '最优行动方案']}
       />
 
       <Subtitle
-        text="AI驱动的推荐系统，决策者只需确认或微调"
+        text="AI驱动的推荐系统，决策者只需要确认或微调，大幅缩短决策时间。"
         startFrame={fps * 59}
         endFrame={fps * 66.8}
         highlight={['AI驱动', '确认或微调']}
       />
 
       <Subtitle
-        text="层级越高，认知负荷越低，决策速度越快"
+        text="层级越高，用户的认知负荷越低，决策速度越快。从60分钟缩短到5分钟，效率提升10倍以上。"
         startFrame={fps * 67}
         endFrame={fps * 77.8}
-        highlight={['认知负荷越低', '决策速度越快']}
+        highlight={['认知负荷越低', '效率提升10倍']}
       />
     </AbsoluteFill>
   );

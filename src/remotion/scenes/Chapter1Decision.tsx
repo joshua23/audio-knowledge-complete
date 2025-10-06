@@ -270,38 +270,38 @@ export const Chapter1Decision: React.FC = () => {
       />
 
       <Subtitle
-        text="情境感知：了解当前状态和环境信息"
+        text="第一阶段：情境感知。了解当前状态和环境信息。"
         startFrame={fps * 5}
         endFrame={fps * 11.8}
-        highlight={['情境感知', '当前状态']}
+        highlight={['第一阶段', '情境感知', '当前状态']}
       />
 
       <Subtitle
-        text="因果理解：分析问题的根本原因"
+        text="第二阶段：因果理解。分析问题的根本原因。"
         startFrame={fps * 12}
         endFrame={fps * 17.8}
-        highlight={['因果理解', '根本原因']}
+        highlight={['第二阶段', '因果理解', '根本原因']}
       />
 
       <Subtitle
-        text="未来推演：预测不同行动的后果"
+        text="第三阶段：未来推演。预测不同行动可能产生的后果。"
         startFrame={fps * 18}
         endFrame={fps * 24.8}
-        highlight={['未来推演', '预测', '后果']}
+        highlight={['第三阶段', '未来推演', '预测']}
       />
 
       <Subtitle
-        text="行动选择：做出最优决策并执行"
+        text="第四阶段：行动选择。做出最优决策并执行。"
         startFrame={fps * 25}
         endFrame={fps * 31.8}
-        highlight={['行动选择', '最优决策']}
+        highlight={['第四阶段', '行动选择', '最优决策']}
       />
 
       <Subtitle
-        text="真正有效的可视化必须支持预测和行动，而不仅仅是描述"
+        text="关键洞察：大多数可视化停留在描述性阶段，真正有效的可视化必须支持预测和行动。"
         startFrame={fps * 32}
         endFrame={fps * 41.8}
-        highlight={['预测和行动', '不仅仅是描述']}
+        highlight={['关键洞察', '预测和行动']}
       />
     </AbsoluteFill>
   );
