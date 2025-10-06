@@ -185,3 +185,4 @@ export const DynamicComposition: React.FC<DynamicCompositionProps> = ({
     </div>
   );
 };
+export default DynamicComposition;

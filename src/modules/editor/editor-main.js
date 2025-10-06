@@ -336,6 +336,7 @@ class EditorApp {
 
       // 保存项目
       this.saveProjectData();
+      this.isDirty = false; // 重置未保存标志
 
       loading.hide();
       showNotification('音频生成完成！正在跳转到预览页面...', 'success');
@@ -363,6 +364,7 @@ class EditorApp {
 
     // 保存当前项目
     this.saveProjectData();
+    this.isDirty = false; // 重置未保存标志
 
     // 跳转到预览页面
     window.location.href = `preview.html?project=${this.currentProject.id}&mode=preview`;

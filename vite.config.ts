@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import path from 'path';
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -60,6 +61,8 @@ export default defineConfig({
   },
   resolve: {
     alias: {
+      // Vite路径别名
+      '@': path.resolve(__dirname, './src'),
       // 为可选依赖提供空模块
       'prettier': 'data:text/javascript,export default {}',
       'uglify-js': 'data:text/javascript,export default {}',

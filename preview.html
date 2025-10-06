@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="视频预览 - VideoGen AI">
+  <title>视频预览 - VideoGen AI</title>
+  <link rel="stylesheet" href="src/styles/globals.css">
+  <link rel="stylesheet" href="src/styles/preview.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Top Navigation -->
+  <nav class="preview-nav">
+    <div class="nav-left">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-text">VideoGen</span>
+        <span class="logo-accent">AI</span>
+      </a>
+      <div class="nav-separator"></div>
+      <h1 class="project-name" id="projectName">我的视频项目</h1>
+    </div>
+    <div class="nav-right">
+      <button class="btn btn-secondary" id="backToEditor">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        返回编辑
+      </button>
+      <button class="btn btn-primary" id="exportVideo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15" stroke="currentColor" stroke-width="2"/>
+          <path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 15V3" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        导出视频
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Preview Area -->
+  <div class="preview-container">
+    <!-- Video Player Section -->
+    <div class="video-section">
+      <div class="video-wrapper">
+        <div id="remotionPlayer" class="video-player">
+          <!-- Remotion Player will be mounted here -->
+          <div class="player-placeholder">
+            <div class="placeholder-content">
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none">
+                <path d="M5 3L19 12L5 21V3Z" fill="currentColor"/>
+              </svg>
+              <p>视频预览区域</p>
+              <p class="text-muted">点击播放按钮开始预览</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video Controls -->
+        <div class="video-controls">
+          <button class="control-btn" id="playPause">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" id="playIcon">
+              <path d="M5 3L19 12L5 21V3Z" fill="currentColor"/>
+            </svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" id="pauseIcon" style="display: none;">
+              <rect x="6" y="4" width="4" height="16" fill="currentColor"/>
+              <rect x="14" y="4" width="4" height="16" fill="currentColor"/>
+            </svg>
+          </button>
+
+          <div class="timeline">
+            <div class="timeline-progress" id="timelineProgress"></div>
+            <input type="range" id="timelineSeek" class="timeline-seek" min="0" max="100" value="0">
+          </div>
+
+          <div class="time-display">
+            <span id="currentTime">0:00</span>
+            <span> / </span>
+            <span id="totalTime">0:00</span>
+          </div>
+
+          <button class="control-btn" id="muteToggle">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M11 5L6 9H2V15H6L11 19V5Z" stroke="currentColor" stroke-width="2"/>
+              <path d="M19.07 4.93C20.9447 6.80528 21.9979 9.34836 21.9979 12C21.9979 14.6516 20.9447 17.1947 19.07 19.07M15.54 8.46C16.4774 9.39764 17.0039 10.6692 17.0039 11.995C17.0039 13.3208 16.4774 14.5924 15.54 15.53" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </button>
+
+          <button class="control-btn" id="fullscreen">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M8 3H5C4.46957 3 3.96086 3.21071 3.58579 3.58579C3.21071 3.96086 3 4.46957 3 5V8M21 8V5C21 4.46957 20.7893 3.96086 20.4142 3.58579C20.0391 3.21071 19.5304 3 19 3H16M16 21H19C19.5304 21 20.0391 20.7893 20.4142 20.4142C20.7893 20.0391 21 19.5304 21 19V16M3 16V19C3 19.5304 3.21071 20.0391 3.58579 20.4142C3.96086 20.7893 4.46957 21 5 21H8" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Chapter Navigation -->
+      <div class="chapter-nav">
+        <h3>章节导航</h3>
+        <div class="chapter-timeline" id="chapterTimeline">
+          <!-- Chapters will be dynamically added here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="preview-sidebar">
+      <!-- Export Settings -->
+      <div class="sidebar-section">
+        <h3>导出设置</h3>
+        <div class="setting-group">
+          <label>分辨率</label>
+          <select id="exportResolution" class="select-input">
+            <option value="720p">720p (1280×720)</option>
+            <option value="1080p" selected>1080p (1920×1080)</option>
+            <option value="4k">4K (3840×2160)</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <label>格式</label>
+          <select id="exportFormat" class="select-input">
+            <option value="mp4" selected>MP4</option>
+            <option value="webm">WebM</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <label>质量</label>
+          <select id="exportQuality" class="select-input">
+            <option value="low">低质量 (快速)</option>
+            <option value="medium" selected>中等质量</option>
+            <option value="high">高质量 (慢速)</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <label>
+            <input type="checkbox" id="includeSubtitles" checked>
+            包含字幕
+          </label>
+        </div>
+      </div>
+
+      <!-- Video Info -->
+      <div class="sidebar-section">
+        <h3>视频信息</h3>
+        <div class="info-item">
+          <span class="info-label">总时长</span>
+          <span class="info-value" id="videoDuration">0:00</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">章节数</span>
+          <span class="info-value" id="chapterCount">0</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">预计文件大小</span>
+          <span class="info-value" id="estimatedSize">0 MB</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">预计渲染时间</span>
+          <span class="info-value" id="estimatedTime">0 分钟</span>
+        </div>
+      </div>
+
+      <!-- Export Actions -->
+      <div class="sidebar-section">
+        <button class="btn btn-primary btn-large" id="startExport">
+          开始导出
+        </button>
+        <p class="export-note">
+          导出过程可能需要几分钟，请耐心等待
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export Progress Modal -->
+  <div id="exportModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <h2>正在导出视频</h2>
+      <div class="export-progress">
+        <div class="progress-bar">
+          <div class="progress-fill" id="exportProgressBar" style="width: 0%"></div>
+        </div>
+        <div class="progress-text">
+          <span id="exportStatus">准备导出...</span>
+          <span id="exportPercent">0%</span>
+        </div>
+      </div>
+      <div class="export-details">
+        <p id="exportMessage">正在初始化渲染引擎...</p>
+        <p class="text-muted" id="exportTime">预计剩余时间: 计算中...</p>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="cancelExport">取消</button>
+        <button class="btn btn-primary" id="downloadVideo" style="display: none;">
+          下载视频
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+    <div class="loading-content">
+      <div class="loading-spinner"></div>
+      <p class="loading-text">正在加载视频...</p>
+    </div>
+  </div>
+
+  <!-- 使用重构后的模块化代码 -->
+  <script src="src/modules/preview/preview-main.js" type="module"></script>
+</body>
+</html>
