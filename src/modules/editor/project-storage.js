@@ -104,11 +104,29 @@ export function loadProject() {
  */
 export function saveDraft(project) {
   try {
-    localStorage.setItem(STORAGE_KEYS.DRAFT_PROJECT, JSON.stringify(project));
+    // 创建轻量级副本，移除音频Base64数据以节省空间
+    const lightProject = {
+      ...project,
+      chapters: project.chapters?.map(ch => ({
+        ...ch,
+        audioBase64: undefined, // 不保存音频到草稿
+        audioSize: ch.audioSize
+      }))
+    };
+
+    localStorage.setItem(STORAGE_KEYS.DRAFT_PROJECT, JSON.stringify(lightProject));
     return true;
   } catch (error) {
     console.error('Failed to save draft:', error);
-    return false;
+    // 如果还是超限，尝试清理旧草稿
+    try {
+      localStorage.removeItem(STORAGE_KEYS.DRAFT_PROJECT);
+      localStorage.setItem(STORAGE_KEYS.DRAFT_PROJECT, JSON.stringify(lightProject));
+      return true;
+    } catch (e) {
+      console.error('Failed to save draft even after cleanup:', e);
+      return false;
+    }
   }
 }
 

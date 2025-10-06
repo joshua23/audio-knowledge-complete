@@ -74,14 +74,21 @@ class GeminiAIParser {
       }
 
       const data = await response.json();
-      console.log('[GeminiAIParser] ✅ 收到响应');
+      console.log('[GeminiAIParser] ✅ 收到响应', data);
 
-      // 提取文本内容
+      // 提取文本内容 - 增加详细的错误检查
       if (!data.candidates || data.candidates.length === 0) {
+        console.error('[GeminiAIParser] API响应:', JSON.stringify(data, null, 2));
         throw new Error('Gemini API 没有返回候选结果');
       }
 
-      const textContent = data.candidates[0].content.parts[0].text;
+      const candidate = data.candidates[0];
+      if (!candidate.content || !candidate.content.parts || candidate.content.parts.length === 0) {
+        console.error('[GeminiAIParser] 候选内容格式错误:', JSON.stringify(candidate, null, 2));
+        throw new Error('Gemini API 返回的内容格式不正确');
+      }
+
+      const textContent = candidate.content.parts[0].text;
       console.log('[GeminiAIParser] 📝 Gemini 响应长度:', textContent.length);
 
       // 解析 JSON 响应
